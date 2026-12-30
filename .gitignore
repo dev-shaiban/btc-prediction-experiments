@@ -1,0 +1,19 @@
+# secrets and local state
+.env
+signals.jsonl
+*.jsonl
+
+# generated
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+backtest_cache/
+/backtest_*.csv
+
+# local AI tooling
+.agents/
+.zcode/
+skills-lock.json

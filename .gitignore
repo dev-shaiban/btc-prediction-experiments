@@ -1,7 +1,11 @@
 # secrets and local state
 .env
-signals.jsonl
 *.jsonl
+
+# downloaded data, models and third-party code
+data_cache/
+models/
+vendor/
 
 # generated
 .venv/
@@ -10,10 +14,3 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 dist/
-backtest_cache/
-/backtest_*.csv
-
-# local AI tooling
-.agents/
-.zcode/
-skills-lock.json

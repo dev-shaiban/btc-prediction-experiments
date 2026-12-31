@@ -1,0 +1,31 @@
+# Scheduled macro events that move BTC for a few minutes.
+#
+# There is no reliable free automated calendar for this, so the file is seeded by
+# hand on purpose.  Until you add entries the EVENT regime never fires, and the
+# state reports that as a data gap so it is visible rather than silently inert.
+#
+# Where to get the real dates:
+#   FOMC      https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+#   CPI / NFP https://www.bls.gov/schedule/news_release/current_year_schedule.htm
+#
+# Fields:
+#   name            free text, shown in the state and journal
+#   date            YYYY-MM-DD (the UTC calendar date of the release)
+#   time_et         HH:MM in New York time - how US macro is conventionally quoted
+#   time_utc        HH:MM in UTC (use instead of time_et if you prefer)
+#   linger_minutes  how long the EVENT regime keeps applying after the release
+#                   (through the release itself), default 30
+#
+# Example (delete the leading "# " to activate):
+#
+# events:
+#   - name: CPI
+#     date: 2026-10-13
+#     time_et: "08:30"
+#     linger_minutes: 30
+#   - name: FOMC
+#     date: 2026-11-04
+#     time_et: "14:00"
+#     linger_minutes: 45
+
+events: []

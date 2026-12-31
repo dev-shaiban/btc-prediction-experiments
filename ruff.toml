@@ -1,0 +1,8 @@
+line-length = 100
+extend-exclude = ["poly", "vendor"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+# E501: the formatter wraps code; prompts are left as sent.
+# SIM108: a plain if/else is often clearer.
+ignore = ["E501", "SIM108"]

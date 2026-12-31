@@ -1,0 +1,51 @@
+[project]
+name = "kronos-trend"
+version = "0.1.0"
+description = "Backtest of the Kronos forecasting model on Bitcoin"
+readme = "README.md"
+license = "MIT"
+# PyTorch 2.2 has no builds for Python 3.13.
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "backtest-core",
+    "numpy<2",
+    "pandas>=2.2,<3",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+# Needed to run the model, not to run the tests.  The versions are the ones the published
+# results used.
+model = [
+    "einops==0.8.1",
+    "huggingface_hub==0.33.1",
+    "safetensors>=0.4.2",
+    "torch==2.2.2",
+    "tqdm>=4.66",
+]
+
+[project.scripts]
+kronos-trend = "kronos_trend.cli:main"
+
+[tool.uv.sources]
+backtest-core = { path = "../backtest-core", editable = true }
+# PyPI's Windows build has no GPU support.
+torch = { index = "pytorch-cu121", marker = "sys_platform != 'darwin'" }
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kronos_trend"]
+
+[dependency-groups]
+dev = ["pytest>=9.1.1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

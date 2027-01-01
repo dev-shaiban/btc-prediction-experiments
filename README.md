@@ -28,13 +28,22 @@ repository has the code, the results and the mistakes.
 - **Most of the work is not fooling yourself.** Every project had bugs or wrong claims that
   I only found when cleaning it up. Each README lists them, with what they changed.
 
+## Update, January 2027: newer models did not change the answer
+
+I ran the hourly experiment again with its prompt errors fixed, a newer Jev, and Google's
+Gemini Decision 2. Over the same 22 months **Gemini lost 26.9% and Jev lost 29.6%**, while
+buying and holding made 4.0%. On three new months Gemini made 4.0% and Jev lost 0.6%, but
+always betting on a fall, with no AI, made 25.0%. The
+[full results](poly-trend/README.md#follow-up-a-fixed-prompt-a-newer-jev-and-gemini) include
+the caveats.
+
 ## How the experiments connect
 
 1. **poly** asked about the next five minutes. The price of the bet already contained what
    the model knew.
 2. **poly-trend** moved to trades lasting hours or days, where a win pays twice what a loss
    costs, so being right 37% of the time would be enough. Neither the rule nor the model
-   managed it.
+   managed it, and two newer models later failed too.
 3. **kronos-trend** kept that trading engine and replaced the judgement model with one trained
    on candlestick data.
 
